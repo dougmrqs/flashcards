@@ -2,7 +2,7 @@
 title: Anti-patterns
 description: Recognizable traps, why they hurt and how to get out
 icon: 🚫
-order: 6
+order: 9
 ---
 
 ## God object

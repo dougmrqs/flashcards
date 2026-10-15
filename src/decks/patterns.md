@@ -2,7 +2,7 @@
 title: Patterns
 description: Design patterns and principles worth knowing by name
 icon: 🧩
-order: 5
+order: 8
 ---
 
 ## Single Responsibility Principle (SRP)

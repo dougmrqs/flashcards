@@ -2,7 +2,7 @@
 title: Python
 description: CPython internals, idioms and the language's sharp edges.
 icon: 🐍
-order: 2
+order: 4
 ---
 
 ## What is the GIL?

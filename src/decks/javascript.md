@@ -2,7 +2,7 @@
 title: JavaScript
 description: Runtime model, language quirks and the parts of JS that surprise people.
 icon: ⚡
-order: 1
+order: 5
 ---
 
 ## What is the event loop?
