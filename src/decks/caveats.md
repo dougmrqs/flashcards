@@ -2,7 +2,7 @@
 title: Caveats
 description: Cross-language gotchas that bite in production.
 icon: ⚠️
-order: 10
+order: 12
 ---
 
 ## Floating-point precision
