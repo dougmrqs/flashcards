@@ -2,6 +2,7 @@
 // strips TypeScript types natively). Exits non-zero on any problem.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { renderInline, renderMarkdown } from '../src/lib/markdown.ts';
 import { parseDeck } from '../src/lib/parse.ts';
 
 const MAX_ANSWER_LENGTH = 700;
@@ -36,6 +37,16 @@ for (const file of readdirSync(DECKS_DIR).filter((f) => f.endsWith('.md')).sort(
       errors.push(
         `${file}: "${card.title}" answer is ${card.answer.length} chars (max ${MAX_ANSWER_LENGTH})`,
       );
+    }
+    // Rendering throws on invalid LaTeX. A "$" left in the output is math whose
+    // delimiters weren't recognised, which would show up as raw source.
+    try {
+      const html = renderInline(card.title) + renderMarkdown(card.answer);
+      if (html.replace(/<(pre|code)>[\s\S]*?<\/\1>/g, '').includes('$')) {
+        errors.push(`${file}: "${card.title}" has an unrendered "$"`);
+      }
+    } catch (error) {
+      errors.push(`${file}: "${card.title}" ${(error as Error).message}`);
     }
   }
 

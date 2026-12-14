@@ -84,6 +84,18 @@
     padding-left: 1.3em;
   }
 
+  .answer :global(.katex) {
+    font-size: 1.08em;
+  }
+
+  /* A wide formula scrolls sideways instead of overflowing the card. */
+  .answer :global(.katex-display) {
+    margin: 0 0 0.8em;
+    padding: 2px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
   .cover {
     position: absolute;
     inset: 0;

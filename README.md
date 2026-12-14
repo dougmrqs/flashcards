@@ -37,6 +37,7 @@ One short paragraph. Markdown works: `code`, **bold**, lists, small code blocks.
 - Each `## heading` is a card and the text below it is the answer.
 - Keep answers to one short paragraph. The validator fails above 700 characters.
 - Titles must be unique within a deck.
+- Math is LaTeX, rendered by KaTeX: `$…$` inline, or a block fenced by `$$` lines with a blank line before and after. Inline math needs a space before it and a space or one of `.,:?!` after it, so write `rank $k$`, not `rank-$k$` or `($k$)`. The validator fails on invalid LaTeX and on a `$` that didn't render.
 
 ## Deploy
 
