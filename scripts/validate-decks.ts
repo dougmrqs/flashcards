@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderInline, renderMarkdown } from '../src/lib/markdown.ts';
-import { parseDeck } from '../src/lib/parse.ts';
+import { CATEGORIES, parseDeck } from '../src/lib/parse.ts';
 
 const MAX_ANSWER_LENGTH = 700;
 const DECKS_DIR = join(import.meta.dirname, '..', 'src', 'decks');
@@ -23,6 +23,9 @@ for (const file of readdirSync(DECKS_DIR).filter((f) => f.endsWith('.md')).sort(
 
   for (const field of ['title', 'description', 'icon'] as const) {
     if (!deck[field]) errors.push(`${file}: missing frontmatter "${field}"`);
+  }
+  if (!CATEGORIES.includes(deck.category)) {
+    errors.push(`${file}: category "${deck.category}" is not one of: ${CATEGORIES.join(', ')}`);
   }
   if (deck.cards.length === 0) errors.push(`${file}: deck has no cards`);
 

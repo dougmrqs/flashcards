@@ -2,6 +2,7 @@
 title: Databases
 description: Storage engines, transactions, indexes and scaling data
 icon: 🗄️
+category: Systems
 order: 14
 ---
 

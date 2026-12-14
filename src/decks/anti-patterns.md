@@ -2,6 +2,7 @@
 title: Anti-patterns
 description: Recognizable traps, why they hurt and how to get out
 icon: 🚫
+category: Design & Practices
 order: 11
 ---
 

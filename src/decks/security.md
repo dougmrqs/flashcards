@@ -2,6 +2,7 @@
 title: Security
 description: Web and application security concepts every developer meets
 icon: 🔐
+category: Systems
 order: 16
 ---
 

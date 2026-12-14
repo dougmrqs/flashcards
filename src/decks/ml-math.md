@@ -2,6 +2,7 @@
 title: Math for ML
 description: The linear algebra, calculus and probability under machine learning, with the formulas written out.
 icon: 📐
+category: AI & Machine Learning
 order: 5
 ---
 

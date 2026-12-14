@@ -2,6 +2,7 @@
 title: Caveats
 description: Cross-language gotchas that bite in production.
 icon: ⚠️
+category: Languages
 order: 12
 ---
 

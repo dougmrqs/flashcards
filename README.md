@@ -27,6 +27,7 @@ Each deck is a Markdown file in `src/decks/`. A new file becomes a new deck auto
 title: JavaScript
 description: Runtime quirks and language specifics
 icon: ⚡
+category: Languages
 order: 1
 ---
 
@@ -34,6 +35,7 @@ order: 1
 One short paragraph. Markdown works: `code`, **bold**, lists, small code blocks.
 ```
 
+- `category` must be one of the `CATEGORIES` in `src/lib/parse.ts`: AI & Machine Learning, Languages, Systems or Design & Practices. It feeds the category filter above the decks, and `order` sorts decks within their category.
 - Each `## heading` is a card and the text below it is the answer.
 - Keep answers to one short paragraph. The validator fails above 700 characters.
 - Titles must be unique within a deck.

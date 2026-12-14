@@ -1,9 +1,14 @@
 <script lang="ts">
   import { game, piles, type DrawnCard } from './lib/game.svelte.ts';
+  import { CATEGORIES } from './lib/parse.ts';
   import DeckStack from './lib/components/DeckStack.svelte';
   import CardStage from './lib/components/CardStage.svelte';
   import DiscardPile from './lib/components/DiscardPile.svelte';
   import DiscardCarousel from './lib/components/DiscardCarousel.svelte';
+
+  /** The category whose decks are on the table. Empty shows every pile. */
+  let category = $state('');
+  const visible = $derived(category ? piles.filter((pile) => pile.category === category) : piles);
 
   let carouselOpen = $state(false);
   /** The discarded card lifted out of the carousel for a closer look. */
@@ -46,8 +51,18 @@
     </p>
   </header>
 
+  <label class="filter">
+    <span>Category</span>
+    <select bind:value={category}>
+      <option value="">All categories</option>
+      {#each CATEGORIES as name}
+        <option value={name}>{name}</option>
+      {/each}
+    </select>
+  </label>
+
   <ul class="decks">
-    {#each piles as pile (pile.key)}
+    {#each visible as pile (pile.key)}
       <li>
         <DeckStack
           {pile}
@@ -132,6 +147,33 @@
     color: var(--text-muted);
     font-size: 1.05rem;
     line-height: 1.6;
+  }
+
+  .filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    /* Sits closer to the decks it filters than to the intro above. */
+    margin-bottom: -12px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .filter select {
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .filter select:hover {
+    border-color: var(--accent);
   }
 
   .decks {

@@ -2,6 +2,7 @@
 title: Patterns
 description: Design patterns and principles worth knowing by name
 icon: 🧩
+category: Design & Practices
 order: 10
 ---
 

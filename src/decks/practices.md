@@ -2,6 +2,7 @@
 title: Engineering Practices
 description: Testing, code quality and how teams ship.
 icon: 🛠️
+category: Design & Practices
 order: 17
 ---
 

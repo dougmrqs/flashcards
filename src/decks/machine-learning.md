@@ -2,6 +2,7 @@
 title: Machine Learning
 description: How models learn: classic algorithms, neural networks and the training concepts behind them.
 icon: 🧠
+category: AI & Machine Learning
 order: 4
 ---
 

@@ -2,6 +2,7 @@
 title: Architecture
 description: Distributed systems and the big structural decisions behind software
 icon: 🏛️
+category: Design & Practices
 order: 9
 ---
 

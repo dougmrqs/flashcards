@@ -2,6 +2,7 @@
 title: JavaScript
 description: Runtime model, language quirks and the parts of JS that surprise people.
 icon: ⚡
+category: Languages
 order: 7
 ---
 

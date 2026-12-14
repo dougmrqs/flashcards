@@ -2,6 +2,7 @@
 title: Python
 description: CPython internals, idioms and the language's sharp edges.
 icon: 🐍
+category: Languages
 order: 6
 ---
 

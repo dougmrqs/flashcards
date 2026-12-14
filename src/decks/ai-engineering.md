@@ -2,6 +2,7 @@
 title: AI Engineering
 description: Building software on top of LLMs: agents, RAG, evals and the gotchas.
 icon: 🤖
+category: AI & Machine Learning
 order: 1
 ---
 

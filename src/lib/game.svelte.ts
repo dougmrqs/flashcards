@@ -18,6 +18,8 @@ export interface Pile {
   description: string;
   icon: string;
   hue: number;
+  /** Missing on the "Everything" pile, which spans all of them. */
+  category?: string;
   cards: DrawnCard[];
 }
 
@@ -30,6 +32,7 @@ const deckPiles: Pile[] = decks.map((deck, i) => {
     description: deck.description,
     icon: deck.icon,
     hue,
+    category: deck.category,
     cards: deck.cards.map((card, j) => ({
       ...card,
       id: `${deck.id}/${j}`,

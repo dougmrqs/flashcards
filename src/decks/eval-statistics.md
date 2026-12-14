@@ -2,6 +2,7 @@
 title: Stats & ML for Evals
 description: The statistics and ML methodology behind trustworthy evals: error bars, significance, classifier metrics and how not to fool yourself.
 icon: 📊
+category: AI & Machine Learning
 order: 3
 ---
 
