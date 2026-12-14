@@ -2,7 +2,8 @@
 title: Concurrency
 description: Threads, locks, async and the bugs that only show up under load.
 icon: 🧵
-order: 11
+category: Systems
+order: 13
 ---
 
 ## Concurrency vs parallelism

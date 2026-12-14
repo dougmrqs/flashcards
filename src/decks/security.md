@@ -2,7 +2,8 @@
 title: Security
 description: Web and application security concepts every developer meets
 icon: 🔐
-order: 14
+category: Systems
+order: 16
 ---
 
 ## Cross-Site Scripting (XSS)

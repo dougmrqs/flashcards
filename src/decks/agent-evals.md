@@ -2,6 +2,7 @@
 title: AI Agent Evaluation Metrics
 description: Scoring LLM apps and agents: RAG and trajectory metrics, LLM judges, multi-turn evals and benchmarks.
 icon: 🎯
+category: AI & Machine Learning
 order: 2
 ---
 

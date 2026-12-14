@@ -2,7 +2,8 @@
 title: Networking
 description: HTTP, TCP, DNS, TLS and what happens between client and server
 icon: 🌐
-order: 13
+category: Systems
+order: 15
 ---
 
 ## What happens when you type a URL and press Enter?

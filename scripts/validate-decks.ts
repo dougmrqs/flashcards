@@ -2,7 +2,8 @@
 // strips TypeScript types natively). Exits non-zero on any problem.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseDeck } from '../src/lib/parse.ts';
+import { renderInline, renderMarkdown } from '../src/lib/markdown.ts';
+import { CATEGORIES, parseDeck } from '../src/lib/parse.ts';
 
 const MAX_ANSWER_LENGTH = 700;
 const DECKS_DIR = join(import.meta.dirname, '..', 'src', 'decks');
@@ -23,6 +24,9 @@ for (const file of readdirSync(DECKS_DIR).filter((f) => f.endsWith('.md')).sort(
   for (const field of ['title', 'description', 'icon'] as const) {
     if (!deck[field]) errors.push(`${file}: missing frontmatter "${field}"`);
   }
+  if (!CATEGORIES.includes(deck.category)) {
+    errors.push(`${file}: category "${deck.category}" is not one of: ${CATEGORIES.join(', ')}`);
+  }
   if (deck.cards.length === 0) errors.push(`${file}: deck has no cards`);
 
   const seen = new Set<string>();
@@ -36,6 +40,16 @@ for (const file of readdirSync(DECKS_DIR).filter((f) => f.endsWith('.md')).sort(
       errors.push(
         `${file}: "${card.title}" answer is ${card.answer.length} chars (max ${MAX_ANSWER_LENGTH})`,
       );
+    }
+    // Rendering throws on invalid LaTeX. A "$" left in the output is math whose
+    // delimiters weren't recognised, which would show up as raw source.
+    try {
+      const html = renderInline(card.title) + renderMarkdown(card.answer);
+      if (html.replace(/<(pre|code)>[\s\S]*?<\/\1>/g, '').includes('$')) {
+        errors.push(`${file}: "${card.title}" has an unrendered "$"`);
+      }
+    } catch (error) {
+      errors.push(`${file}: "${card.title}" ${(error as Error).message}`);
     }
   }
 

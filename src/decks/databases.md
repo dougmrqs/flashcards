@@ -2,7 +2,8 @@
 title: Databases
 description: Storage engines, transactions, indexes and scaling data
 icon: 🗄️
-order: 12
+category: Systems
+order: 14
 ---
 
 ## What does ACID stand for?

@@ -2,7 +2,8 @@
 title: Architecture
 description: Distributed systems and the big structural decisions behind software
 icon: 🏛️
-order: 7
+category: Design & Practices
+order: 9
 ---
 
 ## What is the CAP theorem?

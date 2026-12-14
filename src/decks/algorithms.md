@@ -2,7 +2,8 @@
 title: Algorithms
 description: Data structures, complexity and the techniques behind classic problems
 icon: 🧮
-order: 6
+category: Systems
+order: 8
 ---
 
 ## What does Big-O notation actually describe?

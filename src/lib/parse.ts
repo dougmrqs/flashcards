@@ -6,9 +6,13 @@
 //   title: JavaScript
 //   description: Runtime quirks and language specifics
 //   icon: ⚡
+//   category: Languages
 //   ---
 //   ## Card title
 //   Answer in Markdown…
+
+/** Every deck belongs to one of these. The order here is the order on the table. */
+export const CATEGORIES = ['AI & Machine Learning', 'Languages', 'Systems', 'Design & Practices'];
 
 export interface Card {
   title: string;
@@ -20,6 +24,8 @@ export interface Deck {
   title: string;
   description: string;
   icon: string;
+  category: string;
+  /** Position within its category. */
   order: number;
   cards: Card[];
 }
@@ -52,6 +58,7 @@ export function parseDeck(id: string, source: string): Deck {
     title: meta.title ?? id,
     description: meta.description ?? '',
     icon: meta.icon ?? '🃏',
+    category: meta.category ?? '',
     order: Number(meta.order ?? 999),
     cards,
   };
